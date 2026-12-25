@@ -1,0 +1,9 @@
+{
+  "name": "Sid's World Observatory",
+  "short_name": "Sid World",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#090d14",
+  "theme_color": "#090d14",
+  "description": "A phone-first observatory for Sid's simulated world."
+}
