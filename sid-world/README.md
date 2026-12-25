@@ -13,7 +13,7 @@ Sid is a persistent fictional digital character whose development is represented
 - Cognition queue, exposure statistics, empty initial cognitive profile and evidence-backed trait proposals.
 - Daily system summaries are explicitly labelled as simulation records, not first-person recollections.
 - RLS enabled; browser roles have no direct table privileges.
-- Two active 15-minute Supabase Cron jobs advance the world clock and refresh environment state.
+- Three active 15-minute Supabase Cron jobs advance the world clock, refresh environment state and process rule-based cognition.
 
 ## Zero-cost phone-first mode
 
@@ -21,9 +21,11 @@ The project now includes a mobile-first observatory at `observatory/`. It reads 
 
 The observatory is served directly by the Supabase Edge Function, so no GitHub Pages configuration or separate hosting setup is required. Open it at `https://wcferjfszfeyofgjbsse.supabase.co/functions/v1/sid-observatory`. The same endpoint serves a read-only JSON snapshot at `?data=1`. The interface is designed for Android browsers and requires an internet connection to retrieve live world data. The public page exposes only selected fictional simulation records; do not store private personal information in those records.
 
-## Cognition worker (disabled in zero-cost mode)
+## Cognition in zero-cost mode
 
-The Edge Function `sid-cognition` remains deployed but is intentionally inactive. It uses the OpenAI Responses API and would incur separate API charges. Do not configure provider secrets or schedule this worker in the zero-cost setup. The `sid-observatory` function is separate and does not call an AI provider.
+The active `sid-rule-cognition` cron job runs a deterministic evidence processor every 15 minutes. It processes queued simulation events without a language-model API, updates a rule-engine record in the cognition profile, and creates trait hypotheses only after repeated exposure evidence. Hypotheses remain pending; traits are not automatically accepted. The engine makes zero LLM calls.
+
+The Edge Function `sid-cognition` remains deployed but intentionally inactive. It uses the OpenAI Responses API and would incur separate API charges. Do not configure provider secrets or schedule this worker in the zero-cost setup. The `sid-observatory` function is separate and does not call an AI provider.
 
 If a paid AI configuration is ever chosen later, the worker requires these Edge Function secrets:
 
@@ -40,6 +42,7 @@ Sid is a software simulation. The system records simulated activities and genera
 
 - `ari-world-clock`: every 15 minutes.
 - `sid-world-environment-refresh`: every 15 minutes.
+- `sid-rule-cognition`: every 15 minutes, zero LLM calls.
 - Default time scale: one simulated minute per real minute.
 - Default catch-up limit: 24 hours.
 - Default model-call budget: 8 per simulated day.
