@@ -48,10 +48,10 @@ Sid is a software simulation. The system records simulated activities and genera
 
 ## Next engineering layer
 
-1. Configure the two Edge Function secrets and securely schedule the cognition worker.
-2. Add evidence-grounded memory retrieval and consolidation tests.
-3. Build persistent simulated people and social relationship dynamics.
-4. Build a private observatory UI and authenticated conversation interface.
-5. Test clock idempotency, queue claiming, prompt-injection isolation and cost limits.
+1. Enable GitHub Pages once using the GitHub Actions source and verify the live observatory.
+2. Verify the public read-only observatory endpoint and monitor its free-tier usage.
+3. Add persistent simulated people and gradual social relationship dynamics.
+4. Add more deterministic, evidence-linked developmental learning without paid model calls.
+5. Test clock idempotency, queue claiming, data minimization and free-tier limits.
 
 Never commit a service-role key or model-provider key to this repository.
