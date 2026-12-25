@@ -45,7 +45,7 @@ Sid is a software simulation. The system records simulated activities and genera
 - `sid-rule-cognition`: every 15 minutes, zero LLM calls.
 - Default time scale: one simulated minute per real minute.
 - Default catch-up limit: 24 hours.
-- Default model-call budget: 8 per simulated day.
+- Optional future model-call budget: 8 per simulated day; unused in zero-cost mode.
 
 ## Next engineering layer
 
