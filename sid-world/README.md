@@ -15,11 +15,19 @@ Sid is a persistent fictional digital character whose development is represented
 - RLS enabled; browser roles have no direct table privileges.
 - Two active 15-minute Supabase Cron jobs advance the world clock and refresh environment state.
 
-## Cognition worker
+## Zero-cost phone-first mode
 
-The Edge Function `sid-cognition` is deployed (version 2). It processes queued event records through the OpenAI Responses API using `gpt-6-luna` by default. It has a maximum batch size of two and uses a database-enforced daily call budget. Trait changes are stored as proposals, not silently applied.
+The project now includes a mobile-first observatory at `observatory/`. It reads a restricted, read-only snapshot through the `sid-observatory` Edge Function. The browser never receives the Supabase service-role key and has no direct database table access. The observatory displays only selected world, person, environment, event, activity, memory, trait and relationship fields. Its public endpoint exposes fictional simulation records only and accepts GET requests.
 
-The worker remains inactive until these Edge Function secrets are configured in the Supabase Dashboard:
+A GitHub Actions workflow at `.github/workflows/deploy-sid-observatory.yml` publishes the observatory to GitHub Pages. To enable it once, open repository Settings → Pages and choose **GitHub Actions** as the build and deployment source. After that, pushes to the `sid-world` branch that change the observatory trigger deployment. Expected site URL: `https://cschaitonno.github.io/CS/`.
+
+The observatory is designed for Android browsers and can be added to the home screen. Its offline cache stores only the static interface; live world data still requires an internet connection.
+
+## Cognition worker (disabled in zero-cost mode)
+
+The Edge Function `sid-cognition` remains deployed but is intentionally inactive. It uses the OpenAI Responses API and would incur separate API charges. Do not configure provider secrets or schedule this worker in the zero-cost setup. The `sid-observatory` function is separate and does not call an AI provider.
+
+If a paid AI configuration is ever chosen later, the worker requires these Edge Function secrets:
 
 - `OPENAI_API_KEY`: a private OpenAI API key.
 - `SID_WORKER_SECRET`: a long random secret used in the `x-sid-worker-secret` header.
