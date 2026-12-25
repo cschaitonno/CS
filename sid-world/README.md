@@ -19,9 +19,7 @@ Sid is a persistent fictional digital character whose development is represented
 
 The project now includes a mobile-first observatory at `observatory/`. It reads a restricted, read-only snapshot through the `sid-observatory` Edge Function. The browser never receives the Supabase service-role key and has no direct database table access. The observatory displays only selected world, person, environment, event, activity, memory, trait and relationship fields. Its public endpoint exposes fictional simulation records only and accepts GET requests.
 
-A GitHub Actions workflow at `.github/workflows/deploy-sid-observatory.yml` publishes the observatory to GitHub Pages. To enable it once, open repository Settings → Pages and choose **GitHub Actions** as the build and deployment source. After that, pushes to the `sid-world` branch that change the observatory trigger deployment. Expected site URL: `https://cschaitonno.github.io/CS/`.
-
-The observatory is designed for Android browsers and can be added to the home screen. Its offline cache stores only the static interface; live world data still requires an internet connection.
+The observatory is served directly by the Supabase Edge Function, so no GitHub Pages configuration or separate hosting setup is required. Open it at `https://wcferjfszfeyofgjbsse.supabase.co/functions/v1/sid-observatory`. The same endpoint serves a read-only JSON snapshot at `?data=1`. The interface is designed for Android browsers and requires an internet connection to retrieve live world data. The public page exposes only selected fictional simulation records; do not store private personal information in those records.
 
 ## Cognition worker (disabled in zero-cost mode)
 
@@ -48,10 +46,9 @@ Sid is a software simulation. The system records simulated activities and genera
 
 ## Next engineering layer
 
-1. Enable GitHub Pages once using the GitHub Actions source and verify the live observatory.
-2. Verify the public read-only observatory endpoint and monitor its free-tier usage.
-3. Add persistent simulated people and gradual social relationship dynamics.
-4. Add more deterministic, evidence-linked developmental learning without paid model calls.
-5. Test clock idempotency, queue claiming, data minimization and free-tier limits.
+1. Verify the observatory from an Android browser and monitor free-tier usage.
+2. Add persistent simulated people and gradual social relationship dynamics.
+3. Add deterministic, evidence-linked developmental learning without paid model calls.
+4. Test clock idempotency, queue processing, data minimization and free-tier limits.
 
 Never commit a service-role key or model-provider key to this repository.
